@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cronova Studios</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {font-family:Arial, sans-serif; background:#0a0a0a; color:#fff; line-height:1.6;}
+
+    /* Header Hero */
+    header {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    header video {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      min-width: 100%; min-height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+    header::after {
+      content:"";
+      position:absolute; inset:0;
+      background:rgba(0,0,0,0.55);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+    .hero-content h1 {
+      font-size: 3rem;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+    .hero-content p {
+      font-size: 1.5rem;
+      color: #ffcc00;
+    }
+
+    /* Sections */
+    section {padding: 60px 20px; max-width:1200px; margin:auto;}
+    h2 {font-size:2rem; text-align:center; margin-bottom:30px; color:#ffcc00;}
+
+    /* About */
+    #about p {
+      text-align:center;
+      font-size:1.1rem;
+      max-width:800px;
+      margin:auto;
+    }
+
+    /* Portfolio */
+    .artworks {
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap:20px;
+    }
+    .artworks img {
+      width:100%;
+      border-radius:10px;
+      cursor:pointer;
+      transition:transform 0.3s;
+    }
+    .artworks img:hover {
+      transform:scale(1.05);
+    }
+
+    /* Lightbox */
+    #lightbox {
+      display:none;
+      position:fixed;
+      z-index:999;
+      top:0; left:0;
+      width:100%; height:100%;
+      background:rgba(0,0,0,0.9);
+      justify-content:center;
+      align-items:center;
+    }
+    #lightbox img {
+      max-width:90%;
+      max-height:90%;
+      border-radius:10px;
+      box-shadow:0 0 20px rgba(255,255,255,0.3);
+    }
+    #lightbox .close {
+      position:absolute;
+      top:20px; right:40px;
+      color:#fff;
+      font-size:2.5rem;
+      cursor:pointer;
+      font-weight:bold;
+    }
+
+    /* Contact */
+    .contact-links {
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+    .contact-links a {
+      color:#ffcc00;
+      text-decoration:none;
+      font-size:1.1rem;
+      transition:color 0.3s;
+    }
+    .contact-links a:hover {
+      color:#fff;
+    }
+
+    footer {
+      text-align:center;
+      padding:20px;
+      background:#111;
+      color:#777;
+      margin-top:40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <header>
+    <video autoplay muted loop>
+      <source src="video/forest.mp4" type="video/mp4">
+      <img src="images/banner.jpg" alt="Cronova Banner">
+    </video>
+    <div class="hero-content">
+      <h1>CRONOVA STUDIOS</h1>
+      <p id="typing"></p>
+    </div>
+  </header>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      Multifaceted Creative Maven. Filmmaker to Be | Graphics Designer |
+      Expert Graphics/VFX & Post Production Instructor | Wordsmith Extraordinaire Writer |
+      Certified ADMS - Advanced Diploma in Media Studies
+    </p>
+  </section>
+
+  <!-- Portfolio -->
+  <section id="portfolio">
+    <h2>My Work</h2>
+    <div class="artworks">
+      <img src="images/art1.jpg" alt="Artwork 1" onclick="openLightbox(this)">
+      <img src="images/art2.jpg" alt="Artwork 2" onclick="openLightbox(this)">
+      <img src="images/art3.jpg" alt="Artwork 3" onclick="openLightbox(this)">
+      <img src="images/art4.jpg" alt="Artwork 4" onclick="openLightbox(this)">
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div id="lightbox" onclick="closeLightbox()">
+    <span class="close">&times;</span>
+    <img id="lightbox-img" src="">
+  </div>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="contact-links">
+      <a href="https://www.instagram.com/cronovastudios" target="_blank">Instagram</a>
+      <a href="mailto:cronovastudios@gmail.com">Email</a>
+      <a href="https://www.behance.net/gallery/234720665/THUMBNAIL-DESIGN" target="_blank">Behance</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Cronova Studios. All rights reserved.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Typing Effect
+    const text = "Filmmaker | Designer | VFX Artist | Writer";
+    let i=0;
+    function typing(){
+      if(i < text.length){
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing,100);
+      }
+    }
+    typing();
+
+    // Lightbox
+    function openLightbox(img) {
+      document.getElementById("lightbox").style.display = "flex";
+      document.getElementById("lightbox-img").src = img.src;
+    }
+    function closeLightbox() {
+      document.getElementById("lightbox").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
